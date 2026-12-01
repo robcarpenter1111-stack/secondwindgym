@@ -24,7 +24,7 @@ h3 { margin:0; font:700 15px var(--f-cond); text-transform:uppercase; letter-spa
 p { margin:0; max-width:62ch; }
 .head { display:flex; flex-direction:column; gap:20px; }
 .lead { font-size:21px; line-height:1.45; max-width:58ch; }
-.toc { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.toc { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 @media (max-width:720px) { .toc { grid-template-columns:minmax(0,1fr); } }
 .toc a { display:flex; flex-direction:column; gap:10px; background:var(--card); border:1px solid var(--line); padding:14px; text-decoration:none; color:var(--ink); min-width:0; }
 .toc a:hover { border-color:var(--ink); }
@@ -74,11 +74,10 @@ p { margin:0; max-width:62ch; }
   <header class="head">
     <p class="label">Second Wind Athletic Club · logo · final pick</p>
     <h1>Your final pick</h1>
-    <p class="lead">Sergio, you asked for the two strokes, bold and leaning, with no cut in the letters, and the letters a little wider but without wider spacing between them. That's 38 below. I've put it next to the original so you can see exactly what changed, and shown it two ways because of the club line. Choose one, sign it off at the bottom, and I'll start on the final files.</p>
-    <nav class="toc" aria-label="The three options">
+    <p class="lead">Sergio, you asked for the two strokes, bold and leaning, with no cut in the letters, and the letters a little wider but without wider spacing between them. That's 38 below, next to the original so you can see exactly what changed. Choose one, sign it off at the bottom, and I'll start on the final files.</p>
+    <nav class="toc" aria-label="The two options">
       <a href="#o01"><div class="mk" data-mk="B5"></div><span>01 · The original</span></a>
-      <a href="#o38a"><div class="mk" data-mk="R12"></div><span>38 A · Wider, club line full width</span></a>
-      <a href="#o38b"><div class="mk" data-mk="R13"></div><span>38 B · Wider, club line under Wind</span></a>
+      <a href="#o38a"><div class="mk" data-mk="R12"></div><span>38 · A little wider</span></a>
     </nav>
   </header>
 
@@ -95,8 +94,8 @@ p { margin:0; max-width:62ch; }
     </div>
   </section>
 
-  <section class="sp" id="o38a" data-opt="38 A" data-title="38 A · A little wider, club line full width">
-    <div class="top"><div><p class="id">38 A</p><h2>A little wider, club line full width</h2></div><button type="button" class="pick" data-pick="38 A">Choose this one</button></div>
+  <section class="sp" id="o38a" data-opt="38" data-title="38 · The original, a little wider">
+    <div class="top"><div><p class="id">38</p><h2>The original, a little wider</h2></div><button type="button" class="pick" data-pick="38">Choose this one</button></div>
     <div class="hero"><div class="mk" data-mk="R12" data-c="#f3efe7"></div></div>
     <div class="row2">
       <div class="light"><div class="mk" data-mk="R12"></div></div>
@@ -104,27 +103,15 @@ p { margin:0; max-width:62ch; }
     </div>
     <div class="notes">
       <div class="box yours"><h3>Your feedback</h3><p><q>No cut. The original two strokes but slightly extended, but not with wider letter spacing. Bold, leaning is what I like.</q></p></div>
-      <div class="box"><h3>What I did</h3><p>Every letter is a fifth wider. The gaps between the letters are the same as on 01, there's no cut in the S, E or C, and the lean is the same. The two strokes are unchanged. Athletic Club still stretches across the whole name, as on 01, so it spreads out more because the name is wider.</p></div>
+      <div class="box"><h3>What I did</h3><p>Every letter is a fifth wider. The gaps between the letters are the same as on 01, there's no cut in the S, E or C, and the lean is the same. The two strokes and Athletic Club are set out exactly as on 01.</p></div>
     </div>
   </section>
 
-  <section class="sp" id="o38b" data-opt="38 B" data-title="38 B · A little wider, club line under Wind">
-    <div class="top"><div><p class="id">38 B</p><h2>A little wider, club line under Wind <span class="tag">My pick</span></h2></div><button type="button" class="pick" data-pick="38 B">Choose this one</button></div>
-    <div class="hero"><div class="mk" data-mk="R13" data-c="#f3efe7"></div></div>
-    <div class="row2">
-      <div class="light"><div class="mk" data-mk="R13"></div></div>
-      <div class="small"><div class="mk" data-mk="R13" style="--h:40px"></div><div class="mk" data-mk="R13" style="--h:26px"></div><p class="cap">Small, as on a menu or a website header</p></div>
-    </div>
-    <div class="notes">
-      <div class="box yours"><h3>Your feedback</h3><p>The same as 38 A: no cut, a little wider, same spacing, bold and leaning.</p></div>
-      <div class="box"><h3>What I did</h3><p>The same letters as 38 A. The only change is Athletic Club. Spread across a wider name it starts to look gappy, so here it sits under Wind at normal spacing and leans with the letters. The name gets the width you asked for, and the second line stays tight. This is the one I'd go with.</p></div>
-    </div>
-  </section>
 
   <section class="signoff" id="signoff">
     <p class="label">Sign off</p>
     <h2>Your final logo</h2>
-    <p class="chosen" id="chosen">Choose one of the three above</p>
+    <p class="chosen" id="chosen">Choose one of the two above</p>
     <label>Anything you'd like changed? (optional)<textarea id="note" placeholder="Leave blank if it's perfect as it is"></textarea></label>
     <label>Your name<input type="text" id="who" autocomplete="name"></label>
     <label class="ok"><input type="checkbox" id="ok"> This is my final choice for the Second Wind Athletic Club logo.</label>
@@ -173,7 +160,7 @@ p { margin:0; max-width:62ch; }
   var chosen = document.getElementById('chosen'), btn = document.getElementById('sobtn'), who = document.getElementById('who'), ok = document.getElementById('ok'), note = document.getElementById('note'), done = document.getElementById('done');
   function show() {
     Array.prototype.forEach.call(document.querySelectorAll('.pick'), function (b) { var on = b.getAttribute('data-pick') === pick; b.classList.toggle('on', on); b.textContent = on ? 'Chosen ✓' : 'Choose this one'; b.setAttribute('aria-pressed', on); });
-    chosen.textContent = pick ? 'Chosen: ' + titles[pick] : 'Choose one of the three above';
+    chosen.textContent = pick ? 'Chosen: ' + titles[pick] : 'Choose one of the two above';
     document.getElementById('fbcount').textContent = pick ? 'Chosen: ' + pick : 'Final pick';
     check();
   }
