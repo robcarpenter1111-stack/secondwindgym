@@ -141,7 +141,7 @@ ribTex.wrapS = ribTex.wrapT = THREE.RepeatWrapping;
 
 /* which mark is in the room: B5 is the chosen identity; B1, B4, B6 are alternatives for comparison */
 const LOGO_GROUPS = [
-  ['Final pick, 3 Dec', ['B5', 'R12']],
+  ['Signed off 3 Dec: 38', ['R12', 'B5']],
   ['From Sergio\'s notes, 8 Nov', ['R8', 'R9', 'R1', 'R2', 'R4', 'R11', 'R5', 'R7', 'R6', 'R3']],
   ['Liked earlier', ['G1', 'G2', 'F7', 'N1', 'N2', 'N4']]
 ];
@@ -149,7 +149,7 @@ const LOGOS = [].concat(...LOGO_GROUPS.map(g => g[1]));
 const LOGO_NAMES = SWF.names;
 const WEIGHTS = [['light', 'Light'], ['medium', 'Medium'], ['bold', 'Bold'], ['lean', 'Bold, leaning']];
 const q0 = new URLSearchParams(location.search);
-let LOGO = (q0.get('logo') || 'B5').toUpperCase().replace(/^B5(M|B|BL)$/, 'B5').replace(/^01$/, 'B5').replace(/^38$/, 'R12'); if (!LOGOS.includes(LOGO)) LOGO = 'B5';
+let LOGO = (q0.get('logo') || 'R12').toUpperCase().replace(/^B5(M|B|BL)$/, 'B5').replace(/^01$/, 'B5').replace(/^38$/, 'R12'); if (!LOGOS.includes(LOGO)) LOGO = 'B5';
 let WEIGHT = q0.get('w') || 'lean'; if (!WEIGHTS.some(w => w[0] === WEIGHT)) WEIGHT = 'lean';
 let CAFE_LIT = q0.get('cafe') === 'lit';
 /* the two final-pick logos (01 and 38, bold leaning) go on every sign exactly as drawn, club line included, so they can be compared like for like.

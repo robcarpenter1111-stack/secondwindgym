@@ -373,14 +373,14 @@ details[open] .plus{transform:rotate(45deg)}
 <script>
 (function () {
   // The logo is drawn from the brand files. ?logo=01 or ?logo=38 previews either one while the final pick is open.
-  var q = new URLSearchParams(location.search), preview = q.has('logo'), embed = q.has('embed'), v = q.get('logo') === '38' ? '38' : '01';
+  var q = new URLSearchParams(location.search), preview = q.has('logo'), embed = q.has('embed'), v = q.get('logo') === '01' ? '01' : '38';  // 38 signed off by Sergio, 3 Dec 2026
   var FULL = { '01': 'B5', '38': 'R12' }, COMPACT = { '01': 'R14', '38': 'R13' };
   var nav = document.getElementById('sw-logo-nav'), foot = document.getElementById('sw-logo-foot'), pill;
   try { var st = document.createElement('style'); st.textContent = window.ALT.__fonts; document.head.appendChild(st); } catch (e) {}
   // as pictures, so the small club line is smoothed in grey and never picks up colour fringes
   function pic(id) { return '<img alt="" style="width:100%;height:auto;display:block" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SWF.svg(id, 'lean', '#f3efe7')) + '">'; }
   function set(x) {
-    v = x === '38' ? '38' : '01';
+    v = x === '01' ? '01' : '38';
     nav.innerHTML = pic(COMPACT[v]); foot.innerHTML = pic(FULL[v]);
     if (pill) Array.prototype.forEach.call(pill.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); });
   }
