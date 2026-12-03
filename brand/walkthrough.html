@@ -70,9 +70,9 @@ html, body { margin:0; height:100%; background:#141210; color:var(--linen); font
 <div class="ui pad"><button id="fwd" aria-label="Walk forward">▲</button><button id="back" aria-label="Walk back">▼</button></div>
 <div class="ui spots" id="spots"></div>
 
-<script src="brand.js?v=c7961404"></script>
-<script src="fonts.js?v=c7961404"></script>
-<script src="family.js?v=c7961404"></script>
+<script src="brand.js?v=f3"></script>
+<script src="fonts.js?v=f3"></script>
+<script src="family.js?v=f3"></script>
 <script type="importmap">
 { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
 </script>
@@ -141,15 +141,16 @@ ribTex.wrapS = ribTex.wrapT = THREE.RepeatWrapping;
 
 /* which mark is in the room: B5 is the chosen identity; B1, B4, B6 are alternatives for comparison */
 const LOGO_GROUPS = [
+  ['Final pick, 3 Dec', ['B5', 'R12']],
   ['From Sergio\'s notes, 8 Nov', ['R8', 'R9', 'R1', 'R2', 'R4', 'R11', 'R5', 'R7', 'R6', 'R3']],
-  ['Liked earlier', ['B5', 'G1', 'G2', 'F7', 'N1', 'N2', 'N4']]
+  ['Liked earlier', ['G1', 'G2', 'F7', 'N1', 'N2', 'N4']]
 ];
 const LOGOS = [].concat(...LOGO_GROUPS.map(g => g[1]));
 const LOGO_NAMES = SWF.names;
 const WEIGHTS = [['light', 'Light'], ['medium', 'Medium'], ['bold', 'Bold'], ['lean', 'Bold, leaning']];
 const q0 = new URLSearchParams(location.search);
-let LOGO = (q0.get('logo') || 'B5').toUpperCase().replace(/^B5(M|B|BL)$/, 'B5'); if (!LOGOS.includes(LOGO)) LOGO = 'B5';
-let WEIGHT = q0.get('w') || 'light'; if (!WEIGHTS.some(w => w[0] === WEIGHT)) WEIGHT = 'light';
+let LOGO = (q0.get('logo') || 'B5').toUpperCase().replace(/^B5(M|B|BL)$/, 'B5').replace(/^01$/, 'B5').replace(/^38$/, 'R12'); if (!LOGOS.includes(LOGO)) LOGO = 'B5';
+let WEIGHT = q0.get('w') || 'lean'; if (!WEIGHTS.some(w => w[0] === WEIGHT)) WEIGHT = 'lean';
 let CAFE_LIT = q0.get('cafe') === 'lit';
 function markSvg(variant, colour) {
   if (variant === 'symbol') return SWF.hasSymbol(LOGO) ? SWF.symbol(LOGO, WEIGHT, colour) : SWF.svg(LOGO, WEIGHT, colour);
@@ -955,7 +956,7 @@ function setLogo(k) { if (k === LOGO) return; LOGO = k; setParam('logo', k); reb
 function setWeight(w) { if (w === WEIGHT) return; WEIGHT = w; setParam('w', w); rebuild(); }
 function setCafe(v) { const lit = v === 'lit'; if (lit === CAFE_LIT) return; CAFE_LIT = lit; setParam('cafe', v); rebuild(); }
 { const sel = document.getElementById('logosel');
-  for (const [label, keys] of LOGO_GROUPS) { const og = document.createElement('optgroup'); og.label = label; for (const k of keys) { const o = document.createElement('option'); o.value = k; o.textContent = k + ' · ' + LOGO_NAMES[k]; og.appendChild(o); } sel.appendChild(og); }
+  for (const [label, keys] of LOGO_GROUPS) { const og = document.createElement('optgroup'); og.label = label; for (const k of keys) { const o = document.createElement('option'); o.value = k; o.textContent = ({ B5: '01 · The original', R12: '38 · A little wider' })[k] || (k + ' · ' + LOGO_NAMES[k]); og.appendChild(o); } sel.appendChild(og); }
   sel.value = LOGO; sel.addEventListener('change', () => setLogo(sel.value));
   const step = (n) => { const i = (LOGOS.indexOf(LOGO) + n + LOGOS.length) % LOGOS.length; sel.value = LOGOS[i]; setLogo(LOGOS[i]); };
   document.getElementById('lprev').addEventListener('click', () => step(-1));

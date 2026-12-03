@@ -110,6 +110,10 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
 .vp iframe { position:absolute; left:0; top:0; width:1440px; height:880px; border:0; transform-origin:0 0; pointer-events:none; }
 .open { display:inline-flex; align-items:center; min-height:54px; padding:0 28px; border-radius:999px; background:var(--linen); color:var(--ink); text-decoration:none; font:600 19px var(--f-cond); letter-spacing:.08em; text-transform:uppercase; }
 .open:after { content:"↗"; margin-left:12px; }
+.walk { display:block; position:relative; border-radius:14px; overflow:hidden; box-shadow:0 40px 90px rgba(0,0,0,.45); }
+.walk .play { position:absolute; left:50%; top:50%; width:clamp(72px,9vw,112px); aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; background:rgba(243,239,231,.94); box-shadow:0 20px 50px rgba(0,0,0,.5); transition:transform .25s; z-index:3; }
+.walk .play:after { content:""; position:absolute; left:54%; top:50%; transform:translate(-50%,-50%); border-style:solid; border-width:clamp(12px,1.5vw,18px) 0 clamp(12px,1.5vw,18px) clamp(20px,2.5vw,30px); border-color:transparent transparent transparent #1e1c1a; }
+.walk:hover .play { transform:translate(-50%,-50%) scale(1.08); }
 .fine { margin-top:18px; color:var(--muted); font-size:15px; max-width:70ch; }
 
 /* sign off */
@@ -211,6 +215,15 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
 </section>
 
 <section class="wrap">
+  <div class="sh rv"><p class="label">Walk through it</p><h2>The club, with your logo on it</h2><p>This is the 3D walkthrough of the café and gym we built from HUB's plans. It now opens with whichever logo the switch is on, so you can walk from the foyer to the end wall and see it in every room.</p></div>
+  <a class="walk rv" data-walk href="walkthrough.html?logo=38" target="_blank" rel="noopener" aria-label="Open the 3D walkthrough with this logo">
+    <figure class="sc" style="--ar:1440/900"><img class="a" src="photo/final/B5-walk.jpg?v=5" alt="01 lit above the café front in the 3D walkthrough" loading="lazy"><img class="b" src="photo/final/R12-walk.jpg?v=5" alt="38 lit above the café front in the 3D walkthrough" loading="lazy"><figcaption>3D walkthrough · the café front from the building foyer</figcaption></figure>
+    <span class="play" aria-hidden="true"></span>
+  </a>
+  <p style="margin-top:22px"><a class="open" data-walk href="walkthrough.html?logo=38" target="_blank" rel="noopener">Walk through the club with this logo</a></p>
+</section>
+
+<section class="wrap">
   <div class="sh rv"><p class="label">On your website</p><h2>Live on the real site</h2><p>This one isn't a picture. It's the Second Wind website we built, running with whichever logo the switch is on. Open it full size to scroll through it.</p></div>
   <div class="browser rv">
     <div class="bbar"><span></span><span></span><span></span><p>secondwindgym.com.au</p></div>
@@ -288,6 +301,7 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
     view = v; document.body.setAttribute('data-view', v);
     each('.seg button', function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === v); });
     if (typeof siteLogo === 'function' && document.getElementById('site')) { try { siteLogo(v); } catch (e) {} }
+    each('[data-walk]', function (el) { el.href = 'walkthrough.html?logo=' + v; });
     each('.live[data-follow]', function (el) { var m = el.getAttribute('data-follow') === 'compact' ? COMPACT : IDS; el.innerHTML = SWF.svg(m[v], 'lean', el.getAttribute('data-c') || '#1e1c1a'); });
   }
   each('.seg button', function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view')); }); });
