@@ -102,6 +102,14 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
 @media (max-width:780px) { .pair { grid-template-columns:minmax(0,1fr); } }
 .pv { background:var(--linen); color:var(--ink); padding:clamp(22px,3.4vw,44px); display:flex; flex-direction:column; gap:clamp(18px,3vw,34px); }
 .pv h3, .pv .cap { color:#5d5a52; margin:0; }
+.browser { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#0d0c0b; box-shadow:0 40px 90px rgba(0,0,0,.45); }
+.bbar { display:flex; align-items:center; gap:7px; padding:11px 16px; background:var(--panel2); border-bottom:1px solid var(--line); }
+.bbar span { width:10px; height:10px; border-radius:50%; background:#4a453f; }
+.bbar p { margin:0 auto; font:500 11px var(--f-label); letter-spacing:.1em; color:var(--muted); transform:translateX(-22px); }
+.vp { position:relative; aspect-ratio:1440/880; overflow:hidden; }
+.vp iframe { position:absolute; left:0; top:0; width:1440px; height:880px; border:0; transform-origin:0 0; pointer-events:none; }
+.open { display:inline-flex; align-items:center; min-height:54px; padding:0 28px; border-radius:999px; background:var(--linen); color:var(--ink); text-decoration:none; font:600 19px var(--f-cond); letter-spacing:.08em; text-transform:uppercase; }
+.open:after { content:"↗"; margin-left:12px; }
 .fine { margin-top:18px; color:var(--muted); font-size:15px; max-width:70ch; }
 
 /* sign off */
@@ -203,6 +211,15 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
 </section>
 
 <section class="wrap">
+  <div class="sh rv"><p class="label">On your website</p><h2>Live on the real site</h2><p>This one isn't a picture. It's the Second Wind website we built, running with whichever logo the switch is on. Open it full size to scroll through it.</p></div>
+  <div class="browser rv">
+    <div class="bbar"><span></span><span></span><span></span><p>secondwindgym.com.au</p></div>
+    <div class="vp" id="vp"><iframe id="site" title="The Second Wind website with the chosen logo" src="../?logo=38&amp;embed=1" loading="lazy" tabindex="-1"></iframe></div>
+  </div>
+  <p style="margin-top:22px"><a class="open" id="openSite" href="../?logo=38" target="_blank" rel="noopener">Open the website with this logo</a></p>
+</section>
+
+<section class="wrap">
   <div class="sh rv"><p class="label">On the body</p><h2>Training gear and uniform</h2><p>Printed on a training top and a t-shirt, small on a staff polo, and the two strokes stitched on a cap.</p></div>
   <div class="grid g2">
     <figure class="sc rv" style="--ar:1000/625"><img class="a" src="photo/final/B5-tank.jpg?v=4" alt="01 printed on the chest of a black training top" loading="lazy"><img class="b" src="photo/final/R12-tank.jpg?v=4" alt="38 printed on the chest of a black training top" loading="lazy"><figcaption>Training top · chest print</figcaption></figure>
@@ -270,10 +287,18 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
   function setView(v) {
     view = v; document.body.setAttribute('data-view', v);
     each('.seg button', function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === v); });
+    if (typeof siteLogo === 'function' && document.getElementById('site')) { try { siteLogo(v); } catch (e) {} }
     each('.live[data-follow]', function (el) { var m = el.getAttribute('data-follow') === 'compact' ? COMPACT : IDS; el.innerHTML = SWF.svg(m[v], 'lean', el.getAttribute('data-c') || '#1e1c1a'); });
   }
   each('.seg button', function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view')); }); });
   setView('38');
+
+  // the live website: scale a desktop-width frame to fit, and keep it on the same logo as the switch
+  var vp = document.getElementById('vp'), site = document.getElementById('site'), openSite = document.getElementById('openSite');
+  function fitSite() { site.style.transform = 'scale(' + (vp.clientWidth / 1440) + ')'; }
+  window.addEventListener('resize', fitSite); fitSite();
+  function siteLogo(v) { openSite.href = '../?logo=' + v; try { site.contentWindow.SWLogo.set(v); } catch (e) { site.src = '../?logo=' + v + '&embed=1'; } }
+  site.addEventListener('load', function () { try { site.contentWindow.SWLogo.set(view); } catch (e) {} });
 
   // the wipe: the clip is measured on the logo stage, the bar on the padded box, so place the bar by hand
   var wipe = document.getElementById('wipe'), rng = wipe.querySelector('input'), stage = wipe.querySelector('.stage'), bar = wipe.querySelector('.bar');

@@ -25,6 +25,12 @@ input:focus,select:focus{border-color:#5f4535 !important;outline:none}
 details summary{list-style:none;cursor:pointer}
 details summary::-webkit-details-marker{display:none}
 details[open] .plus{transform:rotate(45deg)}
+#sw-logo-nav svg,#sw-logo-foot svg{width:100%;height:auto;display:block}
+#sw-pill{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:10px;background:rgba(20,19,18,.92);color:#f3efe7;border:1px solid #3a3632;border-radius:999px;padding:6px 6px 6px 16px;font:500 11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 14px 40px rgba(0,0,0,.4);white-space:nowrap}
+#sw-pill button,#sw-pill a{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;background:transparent;color:#b9b1a3;text-decoration:none}
+#sw-pill button[aria-pressed="true"]{background:#f3efe7;color:#1e1c1a}
+#sw-pill i{font-style:normal}
+@media (max-width:560px){#sw-pill span,#sw-pill i{display:none}#sw-pill{padding-left:6px}}
 @media (max-width:820px){.navlinks{display:none !important}.hide-sm{display:none !important}}
 </style>
 
@@ -40,8 +46,8 @@ details[open] .plus{transform:rotate(45deg)}
   <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(0deg, rgba(20,18,16,.85), rgba(20,18,16,0));"></div>
 
   <nav aria-label="Main" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px clamp(20px, 5vw, 72px); flex-wrap: wrap;">
-    <a href="#top" aria-label="Second Wind Athletic Club, home" style="display: block; width: 210px; height: 24px;">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 917 104" style="width: 100%; height: 100%; display: block;" aria-hidden="true"><g fill="#f3efe7"><path transform="translate(0 19)" d="M16 0L96 0L80 26L0 26ZM56 40L212 40L196 66L40 66Z"/><g transform="translate(252 0)"><path d="M0 0h56v9h-56ZM0 0h9v54.5h-9ZM0 45.5h56v9h-56ZM47 45.5h9v54.5h-9ZM0 91h56v9h-56Z"/><path transform="translate(66 0)" d="M0 0h9v100h-9ZM0 0h56v9h-56ZM0 45.5h48.16v9h-48.16ZM0 91h56v9h-56Z"/><path transform="translate(132 0)" d="M0 0h9v100h-9ZM0 0h56v9h-56ZM0 91h56v9h-56Z"/><path transform="translate(198 0)" d="M0 0h56v100h-56ZM9 9v82h38v-82Z"/><path transform="translate(264 0)" d="M0 0h9v100h-9ZM47 0h9v100h-9ZM0 0L9.45 0L56 100L46.55 100Z"/><path transform="translate(330 0)" d="M0 0H40.32L56 15.68V84.32L40.32 100H0ZM9 9V91H39.16L47 83.16V16.84L39.16 9Z"/><path transform="translate(426 0)" d="M0 0L8.55 0L27.41 100L18.86 100ZM37.73 0L46.28 0L27.41 100L18.86 100ZM37.73 0L46.28 0L65.14 100L56.59 100ZM75.45 0L84 0L65.14 100L56.59 100Z"/><path transform="translate(520 0)" d="M0 0h9v100h-9Z"/><path transform="translate(539 0)" d="M0 0h9v100h-9ZM47 0h9v100h-9ZM0 0L9.45 0L56 100L46.55 100Z"/><path transform="translate(605 0)" d="M0 0H40.32L56 15.68V84.32L40.32 100H0ZM9 9V91H39.16L47 83.16V16.84L39.16 9Z"/></g></g></svg>
+    <a href="#top" id="sw-logo-nav" aria-label="Second Wind Athletic Club, home" style="display: block; width: clamp(190px, 20vw, 250px);">
+      
     </a>
     <div class="navlinks" style="display: flex; align-items: center; gap: 36px; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: .12em; text-transform: uppercase;">
       <a href="#cafe" style="text-decoration: none;">Café</a>
@@ -354,13 +360,37 @@ details[open] .plus{transform:rotate(45deg)}
     <a href="#join" style="background: #f3efe7; color: #1e1c1a; text-decoration: none; font-family: 'DM Mono', monospace; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; padding: 0 32px; height: 56px; display: inline-flex; align-items: center; margin-top: 8px; border-radius: 8px;">Join the founding list</a>
   </div>
   <div style="max-width: 1296px; margin: clamp(80px, 9vw, 130px) auto 0; padding-top: 32px; border-top: 1px solid rgba(243,239,231,.2); display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: flex-end; justify-content: space-between;">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 933 156" style="width: 280px; height: 47px; display: block;" role="img" aria-label="Second Wind Athletic Club"><g fill="#f3efe7"><path transform="translate(0 19)" d="M16 0L96 0L80 26L0 26ZM56 40L212 40L196 66L40 66Z"/><g transform="translate(252 0)"><path d="M0 0h56v9h-56ZM0 0h9v54.5h-9ZM0 45.5h56v9h-56ZM47 45.5h9v54.5h-9ZM0 91h56v9h-56Z"/><path transform="translate(66 0)" d="M0 0h9v100h-9ZM0 0h56v9h-56ZM0 45.5h48.16v9h-48.16ZM0 91h56v9h-56Z"/><path transform="translate(132 0)" d="M0 0h9v100h-9ZM0 0h56v9h-56ZM0 91h56v9h-56Z"/><path transform="translate(198 0)" d="M0 0h56v100h-56ZM9 9v82h38v-82Z"/><path transform="translate(264 0)" d="M0 0h9v100h-9ZM47 0h9v100h-9ZM0 0L9.45 0L56 100L46.55 100Z"/><path transform="translate(330 0)" d="M0 0H40.32L56 15.68V84.32L40.32 100H0ZM9 9V91H39.16L47 83.16V16.84L39.16 9Z"/><path transform="translate(426 0)" d="M0 0L8.55 0L27.41 100L18.86 100ZM37.73 0L46.28 0L27.41 100L18.86 100ZM37.73 0L46.28 0L65.14 100L56.59 100ZM75.45 0L84 0L65.14 100L56.59 100Z"/><path transform="translate(520 0)" d="M0 0h9v100h-9Z"/><path transform="translate(539 0)" d="M0 0h9v100h-9ZM47 0h9v100h-9ZM0 0L9.45 0L56 100L46.55 100Z"/><path transform="translate(605 0)" d="M0 0H40.32L56 15.68V84.32L40.32 100H0ZM9 9V91H39.16L47 83.16V16.84L39.16 9Z"/></g><text x="252" y="132" font-size="22" textLength="661" lengthAdjust="spacing" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" font-weight="600">ATHLETIC CLUB</text></g></svg>
+    <div id="sw-logo-foot" role="img" aria-label="Second Wind Athletic Club" style="width: min(320px, 78vw);"></div>
     <p style="margin: 0; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #b9b1a3; line-height: 1.8;">Suite G.01, 220 St Georges Terrace, Perth WA 6000<br>Café and gym · Opening 2027 · Instagram · to come · hello@secondwindgym.com.au</p>
   </div>
 </footer>
 
 </div>
 
+<script src="brand/brand.js?v=f1"></script>
+<script src="brand/fonts.js?v=f1"></script>
+<script src="brand/family.js?v=f3"></script>
+<script>
+(function () {
+  // The logo is drawn from the brand files. ?logo=01 or ?logo=38 previews either one while the final pick is open.
+  var q = new URLSearchParams(location.search), preview = q.has('logo'), embed = q.has('embed'), v = q.get('logo') === '38' ? '38' : '01';
+  var FULL = { '01': 'B5', '38': 'R12' }, COMPACT = { '01': 'R14', '38': 'R13' };
+  var nav = document.getElementById('sw-logo-nav'), foot = document.getElementById('sw-logo-foot'), pill;
+  try { var st = document.createElement('style'); st.textContent = window.ALT.__fonts; document.head.appendChild(st); } catch (e) {}
+  function set(x) {
+    v = x === '38' ? '38' : '01';
+    nav.innerHTML = SWF.svg(COMPACT[v], 'lean', '#f3efe7'); foot.innerHTML = SWF.svg(FULL[v], 'lean', '#f3efe7');
+    if (pill) Array.prototype.forEach.call(pill.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); });
+  }
+  if (preview && !embed) {
+    pill = document.createElement('div'); pill.id = 'sw-pill';
+    pill.innerHTML = '<span>Logo preview</span><button type="button" data-v="01">01<i> · Original</i></button><button type="button" data-v="38">38<i> · Wider</i></button><a href="brand/final.html#signoff">Back<i> to the review</i></a>';
+    document.body.appendChild(pill);
+    pill.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) set(b.getAttribute('data-v')); });
+  }
+  set(v); window.SWLogo = { set: set };
+})();
+</script>
 <script>
 (function () {
   // The founding list. Set ENDPOINT to the form URL from the email tool (Mailchimp, Brevo, HubSpot) to go live; until then entries are kept in this browser only.
