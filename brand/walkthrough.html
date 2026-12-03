@@ -152,9 +152,12 @@ const q0 = new URLSearchParams(location.search);
 let LOGO = (q0.get('logo') || 'B5').toUpperCase().replace(/^B5(M|B|BL)$/, 'B5').replace(/^01$/, 'B5').replace(/^38$/, 'R12'); if (!LOGOS.includes(LOGO)) LOGO = 'B5';
 let WEIGHT = q0.get('w') || 'lean'; if (!WEIGHTS.some(w => w[0] === WEIGHT)) WEIGHT = 'lean';
 let CAFE_LIT = q0.get('cafe') === 'lit';
+/* the two final-pick logos (01 and 38, bold leaning) go on every sign exactly as drawn, club line included, so they can be compared like for like.
+   the earlier special sign versions of 01 only apply to its older weights. */
+function OLD01() { return LOGO === 'B5' && WEIGHT !== 'lean'; }
 function markSvg(variant, colour) {
   if (variant === 'symbol') return SWF.hasSymbol(LOGO) ? SWF.symbol(LOGO, WEIGHT, colour) : SWF.svg(LOGO, WEIGHT, colour);
-  if (LOGO === 'B5') return SW.svg(variant, colour, { weight: WEIGHT === 'lean' ? 'bold' : WEIGHT, lean: WEIGHT === 'lean' });
+  if (OLD01()) return SW.svg(variant, colour, { weight: WEIGHT === 'lean' ? 'bold' : WEIGHT, lean: WEIGHT === 'lean' });
   return SWF.svg(LOGO, WEIGHT, colour);
 }
 /* on a sign, the small lines (ATHLETIC CLUB, PERTH · EST.) are made bigger so they can be cut and read from across the room:
@@ -177,7 +180,7 @@ function signText(s) {
 function svgImage(variant, colour, w, sign) {
   return new Promise(res => {
     let s = markSvg(variant, colour);
-    if (sign && LOGO !== 'B5') s = signText(s);  // the chosen mark is drawn to be made as it is
+    if (sign && LOGO !== 'B5' && LOGO !== 'R12') s = signText(s);  // the chosen mark is drawn to be made as it is
     const vb = s.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
     s = s.replace('<svg ', '<svg width="' + w + '" height="' + Math.round(w * vb[3] / vb[2]) + '" ');
     const img = new Image(); img.onload = () => res(img); img.onerror = () => res(img); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
@@ -904,7 +907,7 @@ function step() {
 function texOf(img, w, h, draw) { const t = cv(w, h, g => draw(g, img)); return t; }
 async function buildProps() {
   const symI = await svgImage('symbol', '#f3efe7', 400), symD = await svgImage('symbol', '#1e1c1a', 400);
-  const nameD = await svgImage(LOGO === 'B5' ? 'name' : 'primary', '#1e1c1a', 800), nameL = await svgImage(LOGO === 'B5' ? 'lockup' : 'primary', '#f3efe7', 800);
+  const nameD = await svgImage(OLD01() ? 'name' : 'primary', '#1e1c1a', 800), nameL = await svgImage(OLD01() ? 'lockup' : 'primary', '#f3efe7', 800);
   const fit = (g, img, cx, cy, w, hmax) => { let h = w * img.height / img.width; if (h > hmax) { h = hmax; w = h * img.width / img.height; } g.drawImage(img, cx - w / 2, cy - h / 2, w, h); };
   // hot cup: linen cup, walnut sleeve with the symbol, charcoal lid
   const cupTex = cv(512, 256, g => { g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 512, 256); g.fillStyle = '#5f4535'; g.fillRect(0, 86, 512, 120); for (const cx of [64, 192, 320, 448]) { fit(g, symI, cx, 146, 92, 52); fit(g, nameD, cx, 50, 116, 28); } });
@@ -941,11 +944,11 @@ async function buildBrand() {
   for (const o of [...BG.children]) { BG.remove(o); o.geometry && o.geometry.dispose(); if (o.material) { o.material.map && o.material.map.dispose(); o.material.dispose(); } }
   const n0 = scene.children.length;
   await buildTrack(); buildSled(); await buildFilm(); await buildProps();
-  await haloSign(LOGO === 'B5' ? 'lockup' : 'primary', 2.6, mx(938), 2.8, mz(162) + .1, 0, CAFE_LIT ? 0xf3efe7 : 0x151311, 1.0, !CAFE_LIT);
-  await haloSign('stacked', LOGO === 'B5' ? 2.2 : 3.2, mx(131) + .11, 2.6, mz(175), Math.PI / 2, 0xf3efe7, 1.45);
+  await haloSign(OLD01() ? 'lockup' : 'primary', 2.6, mx(938), 2.8, mz(162) + .1, 0, CAFE_LIT ? 0xf3efe7 : 0x151311, 1.0, !CAFE_LIT);
+  await haloSign('stacked', OLD01() ? 2.2 : 3.2, mx(131) + .11, 2.6, mz(175), Math.PI / 2, 0xf3efe7, 1.45);
   await haloSign('primary', 2.1, FXC, (H + 2.75) / 2, ZF + .14, 0, 0xf3efe7, .7);   // the black header over the café doors, read from the foyer
   for (const o of scene.children.slice(n0)) BG.add(o);
-  document.getElementById('mk').innerHTML = LOGO === 'B5' ? markSvg('primary', '#f3efe7').replace('<svg ', '<svg style="width:100%;height:100%" ') : markSvg('symbol', '#f3efe7').replace('<svg ', '<svg style="width:100%;height:100%" ');
+  document.getElementById('mk').innerHTML = OLD01() ? markSvg('primary', '#f3efe7').replace('<svg ', '<svg style="width:100%;height:100%" ') : markSvg('symbol', '#f3efe7').replace('<svg ', '<svg style="width:100%;height:100%" ');
   document.getElementById('mk').querySelector('svg').setAttribute('preserveAspectRatio', 'xMinYMid meet');
   document.getElementById('logosel').value = LOGO; document.getElementById('wsel').value = WEIGHT; document.getElementById('csel').value = CAFE_LIT ? 'lit' : 'unlit';
   const cafe = P.find(p => p.name === 'Café'); if (cafe) { cafe.k = CAFE_LIT ? 'Linen letters, halo-lit 3000 K · on the concrete' : 'Blackened bronze letters, unlit · pinned off the concrete'; cafe.p = CAFE_LIT ? 'The name in linen letters, lit from behind so the glow falls onto the concrete: the same treatment as the gym wall, brought into the café.' : 'The name in blackened bronze on the concrete wall, with "Fuel good days" beneath. HUB\'s pendants light the café, so the sign doesn\'t need to glow: it catches the light instead.'; if (P[cur] === cafe) showCard(cafe); }
