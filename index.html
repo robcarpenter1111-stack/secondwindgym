@@ -46,7 +46,7 @@ details[open] .plus{transform:rotate(45deg)}
   <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(0deg, rgba(20,18,16,.85), rgba(20,18,16,0));"></div>
 
   <nav aria-label="Main" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px clamp(20px, 5vw, 72px); flex-wrap: wrap;">
-    <a href="#top" id="sw-logo-nav" aria-label="Second Wind Athletic Club, home" style="display: block; width: clamp(190px, 20vw, 250px);">
+    <a href="#top" id="sw-logo-nav" aria-label="Second Wind Athletic Club, home" style="display: block; width: clamp(210px, 22vw, 290px);">
       
     </a>
     <div class="navlinks" style="display: flex; align-items: center; gap: 36px; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: .12em; text-transform: uppercase;">
@@ -377,9 +377,11 @@ details[open] .plus{transform:rotate(45deg)}
   var FULL = { '01': 'B5', '38': 'R12' }, COMPACT = { '01': 'R14', '38': 'R13' };
   var nav = document.getElementById('sw-logo-nav'), foot = document.getElementById('sw-logo-foot'), pill;
   try { var st = document.createElement('style'); st.textContent = window.ALT.__fonts; document.head.appendChild(st); } catch (e) {}
+  // as pictures, so the small club line is smoothed in grey and never picks up colour fringes
+  function pic(id) { return '<img alt="" style="width:100%;height:auto;display:block" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SWF.svg(id, 'lean', '#f3efe7')) + '">'; }
   function set(x) {
     v = x === '38' ? '38' : '01';
-    nav.innerHTML = SWF.svg(COMPACT[v], 'lean', '#f3efe7'); foot.innerHTML = SWF.svg(FULL[v], 'lean', '#f3efe7');
+    nav.innerHTML = pic(COMPACT[v]); foot.innerHTML = pic(FULL[v]);
     if (pill) Array.prototype.forEach.call(pill.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); });
   }
   if (preview && !embed) {

@@ -35,7 +35,7 @@ body[data-view="38"] .sc img.b { opacity:1; }
 .sc figcaption, .cap { font:500 11px var(--f-label); letter-spacing:.12em; text-transform:uppercase; }
 .sc figcaption { position:absolute; left:16px; bottom:14px; right:16px; color:#fff; opacity:.86; text-shadow:0 1px 8px rgba(0,0,0,.7); z-index:2; }
 .sc.lt figcaption { color:var(--ink); text-shadow:0 0 10px rgba(255,255,255,.9); opacity:.85; }
-.live svg { width:100%; height:auto; display:block; }
+.live svg, .live img { width:100%; height:auto; display:block; }
 
 /* hero */
 .hero { position:relative; min-height:min(100svh,980px); display:flex; align-items:flex-end; overflow:hidden; }
@@ -96,7 +96,9 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
 .av.sq { border-radius:24%; background:var(--walnut); }
 .av svg { width:60%; height:auto; display:block; }
 .sizes { flex-direction:column; align-items:flex-start; justify-content:center; background:var(--linen); border-color:var(--linen); color:var(--ink); padding:28px clamp(22px,3vw,40px) 46px; gap:18px; }
-.sizes .live svg { width:auto; height:var(--h); }
+.sizes .live svg, .sizes .live img { width:auto; height:var(--h); max-width:100%; }
+.sizes .rowz { display:flex; flex-direction:column; gap:6px; }
+.sizes .rowz small { font:500 10px var(--f-label); letter-spacing:.12em; text-transform:uppercase; color:#7a756b; }
 .sizes .cap { color:#5d5a52; }
 .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 @media (max-width:780px) { .pair { grid-template-columns:minmax(0,1fr); } }
@@ -159,7 +161,7 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
 <body data-view="38">
 
 <header class="hero">
-  <figure class="sc"><img class="a" src="photo/final/B5-wall.jpg?v=4" alt="" fetchpriority="high"><img class="b" src="photo/final/R12-wall.jpg?v=4" alt="The Second Wind logo lit on the gym end wall"></figure>
+  <figure class="sc"><img class="a" src="photo/final/B5-wall.jpg?v=7" alt="" fetchpriority="high"><img class="b" src="photo/final/R12-wall.jpg?v=7" alt="The Second Wind logo lit on the gym end wall"></figure>
   <div class="shade"></div>
   <div class="wrap in">
     <p class="label">Second Wind Athletic Club · the logo · final pick</p>
@@ -195,20 +197,24 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
 <section>
   <div class="wrap sh rv"><p class="label">In the club</p><h2>On the street and on the wall</h2><p>The lit sign above the shopfront, and the end wall of the gym floor.</p></div>
   <div class="bleed grid">
-    <figure class="sc rv" style="--ar:1440/620"><img class="a" src="photo/final/B5-shop.jpg?v=4" alt="01 as the lit sign above the shopfront" loading="lazy"><img class="b" src="photo/final/R12-shop.jpg?v=4" alt="38 as the lit sign above the shopfront" loading="lazy"><figcaption>Shopfront sign, lit · mock-up on HUB Interiors' render</figcaption></figure>
-    <figure class="sc rv" style="--ar:1440/900"><img class="a" src="photo/final/B5-wall.jpg?v=4" alt="01 halo-lit on the gym end wall" loading="lazy"><img class="b" src="photo/final/R12-wall.jpg?v=4" alt="38 halo-lit on the gym end wall" loading="lazy"><figcaption>Gym end wall, halo-lit · mock-up on HUB Interiors' render</figcaption></figure>
+    <figure class="sc rv" style="--ar:1440/620"><img class="a" src="photo/final/B5-shop.jpg?v=7" alt="01 as the lit sign above the shopfront" loading="lazy"><img class="b" src="photo/final/R12-shop.jpg?v=7" alt="38 as the lit sign above the shopfront" loading="lazy"><figcaption>Shopfront sign, lit · mock-up on HUB Interiors' render</figcaption></figure>
+    <figure class="sc rv" style="--ar:1440/900"><img class="a" src="photo/final/B5-wall.jpg?v=7" alt="01 halo-lit on the gym end wall" loading="lazy"><img class="b" src="photo/final/R12-wall.jpg?v=7" alt="38 halo-lit on the gym end wall" loading="lazy"><figcaption>Gym end wall, halo-lit · mock-up on HUB Interiors' render</figcaption></figure>
   </div>
 </section>
 
 <section class="wrap">
   <div class="sh rv"><p class="label">In the hand</p><h2>Cards, phone and icon</h2><p>Business cards front and back, the website on a phone, and the two strokes working alone where the full name won't fit.</p></div>
   <div class="grid">
-    <figure class="sc lt rv" style="--ar:1440/900"><img class="a" src="photo/final/B5-card.jpg?v=4" alt="01 on a stack of business cards, the two strokes large on the back" loading="lazy"><img class="b" src="photo/final/R12-card.jpg?v=4" alt="38 on a stack of business cards, the two strokes large on the back" loading="lazy"><figcaption>Business cards · front and back</figcaption></figure>
+    <figure class="sc lt rv" style="--ar:1440/900"><img class="a" src="photo/final/B5-card.jpg?v=7" alt="01 on a stack of business cards, the two strokes large on the back" loading="lazy"><img class="b" src="photo/final/R12-card.jpg?v=7" alt="38 on a stack of business cards, the two strokes large on the back" loading="lazy"><figcaption>Business cards · front and back</figcaption></figure>
     <div class="grid gph">
-      <figure class="sc rv" style="--ar:1000/1250"><img class="a" src="photo/final/B5-phone.jpg?v=4" alt="01 in the header of the website on a phone" loading="lazy"><img class="b" src="photo/final/R12-phone.jpg?v=4" alt="38 in the header of the website on a phone" loading="lazy"><figcaption>Website header on a phone</figcaption></figure>
+      <figure class="sc rv" style="--ar:1000/1250"><img class="a" src="photo/final/B5-phone.jpg?v=7" alt="01 in the header of the website on a phone" loading="lazy"><img class="b" src="photo/final/R12-phone.jpg?v=7" alt="38 in the header of the website on a phone" loading="lazy"><figcaption>Website header on a phone</figcaption></figure>
       <div class="col">
         <div class="tile rv"><div class="av live-sym" data-c="#1e1c1a"></div><div class="av sq live-sym" data-c="#f3efe7"></div><p class="cap">Profile picture and app icon · the same on both</p></div>
-        <div class="tile sizes rv"><div class="live" data-follow data-c="#1e1c1a" style="--h:44px"></div><div class="live" data-follow data-c="#1e1c1a" style="--h:30px"></div><div class="live" data-follow data-c="#1e1c1a" style="--h:20px"></div><p class="cap">Small sizes · a menu, a header, a label</p></div>
+        <div class="tile sizes rv">
+          <div class="rowz"><small>Large · full version</small><div class="live" data-follow="full" data-c="#1e1c1a" style="--h:46px"></div></div>
+          <div class="rowz"><small>Smaller · compact version</small><div class="live" data-follow="compact" data-c="#1e1c1a" style="--h:34px"></div></div>
+          <div class="rowz"><small>Smallest · name and strokes only</small><div class="live" data-follow="bare" data-c="#1e1c1a" style="--h:18px"></div></div>
+          <p class="cap">How it scales down · more on this below</p></div>
       </div>
     </div>
   </div>
@@ -235,10 +241,10 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
 <section class="wrap">
   <div class="sh rv"><p class="label">On the body</p><h2>Training gear and uniform</h2><p>Printed on a training top and a t-shirt, small on a staff polo, and the two strokes stitched on a cap.</p></div>
   <div class="grid g2">
-    <figure class="sc rv" style="--ar:1000/625"><img class="a" src="photo/final/B5-tank.jpg?v=4" alt="01 printed on the chest of a black training top" loading="lazy"><img class="b" src="photo/final/R12-tank.jpg?v=4" alt="38 printed on the chest of a black training top" loading="lazy"><figcaption>Training top · chest print</figcaption></figure>
-    <figure class="sc lt rv" style="--ar:1000/625"><img class="a" src="photo/final/B5-polo.jpg?v=4" alt="01 small on the chest of a white polo" loading="lazy"><img class="b" src="photo/final/R12-polo.jpg?v=4" alt="38 small on the chest of a white polo" loading="lazy"><figcaption>Staff polo · small on the chest</figcaption></figure>
-    <figure class="sc lt rv" style="--ar:1000/625"><img class="a" src="photo/final/B5-tee.jpg?v=4" alt="01 printed across the chest of a white t-shirt" loading="lazy"><img class="b" src="photo/final/R12-tee.jpg?v=4" alt="38 printed across the chest of a white t-shirt" loading="lazy"><figcaption>T-shirt · across the chest</figcaption></figure>
-    <figure class="sc lt rv" style="--ar:1000/625"><img class="a" src="photo/final/B5-cap.jpg?v=4" alt="The two strokes stitched on the front of a white cap" loading="lazy"><figcaption>Cap · the two strokes alone, the same on both</figcaption></figure>
+    <figure class="sc rv" style="--ar:1000/625"><img class="a" src="photo/final/B5-tank.jpg?v=7" alt="01 printed on the chest of a black training top" loading="lazy"><img class="b" src="photo/final/R12-tank.jpg?v=7" alt="38 printed on the chest of a black training top" loading="lazy"><figcaption>Training top · chest print</figcaption></figure>
+    <figure class="sc lt rv" style="--ar:1000/625"><img class="a" src="photo/final/B5-polo.jpg?v=7" alt="01 small on the chest of a white polo" loading="lazy"><img class="b" src="photo/final/R12-polo.jpg?v=7" alt="38 small on the chest of a white polo" loading="lazy"><figcaption>Staff polo · small on the chest</figcaption></figure>
+    <figure class="sc lt rv" style="--ar:1000/625"><img class="a" src="photo/final/B5-tee.jpg?v=7" alt="01 printed across the chest of a white t-shirt" loading="lazy"><img class="b" src="photo/final/R12-tee.jpg?v=7" alt="38 printed across the chest of a white t-shirt" loading="lazy"><figcaption>T-shirt · across the chest</figcaption></figure>
+    <figure class="sc lt rv" style="--ar:1000/625"><img class="a" src="photo/final/B5-cap.jpg?v=7" alt="The two strokes stitched on the front of a white cap" loading="lazy"><figcaption>Cap · the two strokes alone, the same on both</figcaption></figure>
   </div>
   <p class="fine">These are mock-ups to help you choose. Both logos are fitted to the same width in every picture, because a sign, a card and a chest all have a fixed width. The name and phone number on the card are placeholders.</p>
 </section>
@@ -250,8 +256,8 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
     <div class="pv"><h3>Compact version</h3><div class="live" data-follow="compact" data-c="#1e1c1a"></div><p class="cap">Polos, cards, website header, stitching</p></div>
   </div>
   <div class="grid g2" style="margin-top:14px">
-    <figure class="sc lt rv" style="--ar:1000/625"><img class="a" src="photo/final/R14-polo.jpg?v=4" alt="The compact version of 01 on the chest of a white polo" loading="lazy"><img class="b" src="photo/final/R13-polo.jpg?v=4" alt="The compact version of 38 on the chest of a white polo" loading="lazy"><figcaption>Compact · staff polo</figcaption></figure>
-    <figure class="sc lt rv" style="--ar:1000/625"><img class="a" src="photo/final/R14-card.jpg?v=4" alt="The compact version of 01 on business cards" loading="lazy"><img class="b" src="photo/final/R13-card.jpg?v=4" alt="The compact version of 38 on business cards" loading="lazy"><figcaption>Compact · business cards</figcaption></figure>
+    <figure class="sc lt rv" style="--ar:1000/625"><img class="a" src="photo/final/R14-polo.jpg?v=7" alt="The compact version of 01 on the chest of a white polo" loading="lazy"><img class="b" src="photo/final/R13-polo.jpg?v=7" alt="The compact version of 38 on the chest of a white polo" loading="lazy"><figcaption>Compact · staff polo</figcaption></figure>
+    <figure class="sc lt rv" style="--ar:1000/625"><img class="a" src="photo/final/R14-card.jpg?v=7" alt="The compact version of 01 on business cards" loading="lazy"><img class="b" src="photo/final/R13-card.jpg?v=7" alt="The compact version of 38 on business cards" loading="lazy"><figcaption>Compact · business cards</figcaption></figure>
   </div>
 </section>
 
@@ -295,14 +301,20 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
   try { var st = document.createElement('style'); st.textContent = window.ALT.__fonts; document.head.appendChild(st); } catch (e) {}
   var IDS = { '01': 'B5', '38': 'R12' }, COMPACT = { '01': 'R14', '38': 'R13' }, view = '38';
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
-  each('.live[data-id]', function (el) { el.innerHTML = SWF.svg(el.getAttribute('data-id'), 'lean', el.getAttribute('data-c') || '#1e1c1a'); });
+  // logos go in as pictures, so the small club line is smoothed in grey and never picks up colour fringes
+  function pic(id, c, bare) {
+    var s = SWF.svg(id, 'lean', c || '#1e1c1a');
+    if (bare) s = s.replace(/<text[^>]*>ATHLETIC CLUB<\/text>/, '').replace(/viewBox="(\S+) (\S+) (\S+) \S+"/, 'viewBox="$1 $2 $3 122"');
+    return '<img alt="" src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s) + '">';
+  }
+  each('.live[data-id]', function (el) { el.innerHTML = pic(el.getAttribute('data-id'), el.getAttribute('data-c')); });
   each('.live-sym', function (el) { el.innerHTML = SWF.symbol('B5', 'lean', el.getAttribute('data-c')); });
   function setView(v) {
     view = v; document.body.setAttribute('data-view', v);
     each('.seg button', function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === v); });
     if (typeof siteLogo === 'function' && document.getElementById('site')) { try { siteLogo(v); } catch (e) {} }
     each('[data-walk]', function (el) { el.href = 'walkthrough.html?logo=' + v; });
-    each('.live[data-follow]', function (el) { var m = el.getAttribute('data-follow') === 'compact' ? COMPACT : IDS; el.innerHTML = SWF.svg(m[v], 'lean', el.getAttribute('data-c') || '#1e1c1a'); });
+    each('.live[data-follow]', function (el) { var k = el.getAttribute('data-follow'), m = k === 'compact' ? COMPACT : IDS; el.innerHTML = pic(m[v], el.getAttribute('data-c'), k === 'bare'); });
   }
   each('.seg button', function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view')); }); });
   setView('38');
