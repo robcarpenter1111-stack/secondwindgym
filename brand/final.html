@@ -122,6 +122,13 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
 .signoff .ok { flex-direction:row; align-items:center; gap:12px; text-transform:none; letter-spacing:0; font:400 18px var(--f-body); color:var(--ink); }
 .signoff .ok input { width:22px; height:22px; accent-color:#3f5a3a; }
 .sobtn { align-self:flex-start; font:600 19px var(--f-cond); letter-spacing:.08em; text-transform:uppercase; min-height:54px; padding:0 30px; border-radius:999px; border:0; background:var(--ink); color:var(--linen); cursor:pointer; }
+.routes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+@media (max-width:780px) { .routes { grid-template-columns:minmax(0,1fr); } }
+.route { background:#fbf9f4; border:1.5px solid #d8d1c4; border-radius:14px; padding:clamp(18px,2.6vw,28px); display:flex; flex-direction:column; gap:16px; }
+.route h3 { font:700 26px/1 var(--f-cond); letter-spacing:0; color:var(--ink); }
+.route p { font-size:17px; color:#4a4741; }
+.route p.done { color:#fff; }
+.sobtn.ghost { background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--ink); }
 .sobtn:disabled { opacity:.3; cursor:not-allowed; }
 .done { background:#3f5a3a; color:#fff; padding:14px 18px; border-radius:10px; max-width:none; }
 .done[hidden] { display:none; }
@@ -145,7 +152,7 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
   <div class="wrap in">
     <p class="label">Second Wind Athletic Club · the logo · final pick</p>
     <h1>Your final pick</h1>
-    <p class="lead">Sergio, you asked for the two strokes, bold and leaning, with no cut in the letters, and the letters a little wider without wider spacing between them. That's 38. I've put it into the club next to the original, 01, so you can see both where they'll live. Flip between them with the switch, then sign off at the bottom.</p>
+    <p class="lead">Sergio, you asked for the two strokes, bold and leaning, with no cut in the letters, and the letters a little wider without wider spacing between them. That's 38. I've put it into the club next to the original, 01, so you can see both where they'll live. Flip between them with the switch, then sign off at the bottom or tell me what you'd tweak.</p>
   </div>
 </header>
 
@@ -220,22 +227,34 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
 
 <section class="wrap">
   <div class="signoff rv" id="signoff">
-    <p class="label">Sign off</p>
-    <h2>Which one is it?</h2>
+    <p class="label">Your call</p>
+    <h2>Choose one, or ask for a tweak</h2>
     <div class="picks">
       <button type="button" class="pickcard" data-pick="01"><span class="row"><b>01 · Original</b><span class="dot">Choose</span></span><span class="live" data-id="B5" data-c="#1e1c1a"></span></button>
       <button type="button" class="pickcard" data-pick="38"><span class="row"><b>38 · A little wider</b><span class="dot">Choose</span></span><span class="live" data-id="R12" data-c="#1e1c1a"></span></button>
     </div>
-    <label>Anything you'd like changed? (optional)<textarea id="note" placeholder="Leave blank if it's right as it is"></textarea></label>
-    <label>Your name<input type="text" id="who" autocomplete="name"></label>
-    <label class="ok"><input type="checkbox" id="ok"> This is my final choice for the Second Wind Athletic Club logo.</label>
-    <button type="button" class="sobtn" id="sobtn" disabled>Sign off</button>
-    <p class="done" id="done" hidden></p>
+    <div class="routes">
+      <div class="route">
+        <h3>Want something tweaked first?</h3>
+        <p>Nothing is final until you sign off. If you'd like a change to either one, tell me here and I'll come back with it.</p>
+        <label>What would you change?<textarea id="note" placeholder="For example: a touch less lean, or the strokes a little smaller"></textarea></label>
+        <button type="button" class="sobtn ghost" id="twbtn" disabled>Send my tweaks</button>
+        <p class="done" id="twdone" hidden></p>
+      </div>
+      <div class="route">
+        <h3>Happy with it?</h3>
+        <p>Choose one above, add your name and sign off. I'll start on the final files.</p>
+        <label>Your name<input type="text" id="who" autocomplete="name"></label>
+        <label class="ok"><input type="checkbox" id="ok"> This is my final choice for the Second Wind Athletic Club logo.</label>
+        <button type="button" class="sobtn" id="sobtn" disabled>Sign off</button>
+        <p class="done" id="done" hidden></p>
+      </div>
+    </div>
   </div>
 </section>
 </main>
 
-<div class="sendbar" id="sendbar"><p id="fbcount">Final pick</p><p class="saved" id="saved" hidden></p><a href="#signoff">Go to sign off</a></div>
+<div class="sendbar" id="sendbar"><p id="fbcount">Final pick</p><p class="saved" id="saved" hidden></p><a href="#signoff">Choose or tweak</a></div>
 
 <script src="brand.js?v=f1"></script>
 <script src="fonts.js?v=f1"></script>
@@ -317,6 +336,13 @@ section { padding-block:clamp(64px,9vw,128px) 0; }
     try { localStorage.setItem('sw-final-signoff', JSON.stringify(p)); } catch (e) {}
     log({ event: 'signoff', num: pick, title: 'Final logo: ' + p.title, verdict: 'Approved', comment: p.note, signedBy: p.who });
     shown(p); ok.checked = false; check();
+  });
+  var twbtn = document.getElementById('twbtn'), twdone = document.getElementById('twdone');
+  note.addEventListener('input', function () { twbtn.disabled = note.value.trim().length < 3; });
+  twbtn.addEventListener('click', function () {
+    var t = note.value.trim(); if (t.length < 3) return;
+    log({ event: 'comment', num: pick || '', title: pick ? titles[pick] : 'No option chosen yet', verdict: 'Tweaks requested', comment: t });
+    twdone.hidden = false; twdone.textContent = 'Sent to Robbie. I\u2019ll come back to you with the change.'; twbtn.disabled = true;
   });
   show();
   log({ event: 'opened' });
