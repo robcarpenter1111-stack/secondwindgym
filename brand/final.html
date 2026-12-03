@@ -46,6 +46,26 @@ p { margin:0; max-width:62ch; }
 .small { background:var(--card); border:1px solid var(--line); padding:18px; display:flex; flex-direction:column; gap:14px; justify-content:center; }
 .small .mk svg { height:var(--h); width:auto; display:block; }
 .small .cap { font:500 10px var(--f-label); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+.use { display:flex; flex-direction:column; gap:12px; }
+.use figure { margin:0; position:relative; background:#1e1c1a; overflow:hidden; }
+.use img { width:100%; height:100%; object-fit:cover; display:block; }
+.use figcaption, .use .cap2 { font:500 10px var(--f-label); letter-spacing:.1em; text-transform:uppercase; }
+.use figcaption { position:absolute; left:12px; bottom:10px; color:#fff; opacity:.9; text-shadow:0 1px 6px rgba(0,0,0,.6); }
+.use figure.lt { background:none; overflow:visible; display:flex; flex-direction:column; gap:8px; }
+.use figure.lt img { aspect-ratio:6/5; height:auto; }
+.use figure.lt figcaption { position:static; color:var(--muted); text-shadow:none; opacity:1; }
+.use .shop { aspect-ratio:1440/620; }
+.use3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+@media (max-width:820px) { .use3 { grid-template-columns:minmax(0,1fr); } }
+.use .side { display:grid; grid-template-rows:auto auto; align-content:start; gap:12px; min-width:0; }
+.use .cardbox { background:var(--card); border:1px solid var(--line); padding:18px; display:flex; flex-direction:column; gap:12px; justify-content:center; }
+.use .bcard { aspect-ratio:85.6/54; background:#1e1c1a; border-radius:10px; display:flex; align-items:center; justify-content:center; box-shadow:0 14px 30px rgba(30,28,26,.28); }
+.use .bcard .mk { width:72%; } .use .bcard svg { width:100%; height:auto; display:block; }
+.use .cap2 { color:var(--muted); margin:0; }
+.use .prof { background:var(--card); border:1px solid var(--line); padding:14px 18px; display:flex; align-items:center; gap:14px; }
+.use .av { flex:none; width:64px; height:64px; border-radius:50%; background:#1e1c1a; display:flex; align-items:center; justify-content:center; }
+.use .av svg { width:38px; height:auto; display:block; }
+.use .prof b { display:block; font:600 17px var(--f-body); }
 .notes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 @media (max-width:720px) { .notes { grid-template-columns:minmax(0,1fr); } }
 .box { background:var(--card); border:1px solid var(--line); padding:22px; display:flex; flex-direction:column; gap:10px; min-width:0; }
@@ -74,7 +94,7 @@ p { margin:0; max-width:62ch; }
   <header class="head">
     <p class="label">Second Wind Athletic Club · logo · final pick</p>
     <h1>Your final pick</h1>
-    <p class="lead">Sergio, you asked for the two strokes, bold and leaning, with no cut in the letters, and the letters a little wider but without wider spacing between them. That's 38 below, next to the original so you can see exactly what changed. Choose one, sign it off at the bottom, and I'll start on the final files.</p>
+    <p class="lead">Sergio, you asked for the two strokes, bold and leaning, with no cut in the letters, and the letters a little wider but without wider spacing between them. That's 38 below, next to the original so you can see exactly what changed. I've also shown each one in use, on the shopfront sign, a t-shirt, a polo, a card and as a profile picture, at the same size in the same space. Choose one, sign it off at the bottom, and I'll start on the final files.</p>
     <nav class="toc" aria-label="The two options">
       <a href="#o01"><div class="mk" data-mk="B5"></div><span>01 · The original</span></a>
       <a href="#o38a"><div class="mk" data-mk="R12"></div><span>38 · A little wider</span></a>
@@ -88,6 +108,18 @@ p { margin:0; max-width:62ch; }
       <div class="light"><div class="mk" data-mk="B5"></div></div>
       <div class="small"><div class="mk" data-mk="B5" style="--h:40px"></div><div class="mk" data-mk="B5" style="--h:26px"></div><p class="cap">Small, as on a menu or a website header</p></div>
     </div>
+    <div class="use">
+      <h3>In use</h3>
+      <figure class="shop"><img src="photo/final/B5-shop.jpg?v=1" alt="01 as the lit sign above the shopfront" loading="lazy"><figcaption>Shopfront sign, lit · mock-up on HUB Interiors' render</figcaption></figure>
+      <div class="use3">
+        <figure class="lt"><img src="photo/final/B5-tee.jpg?v=2" alt="01 printed across the chest of a white t-shirt" loading="lazy"><figcaption>T-shirt · printed across the chest</figcaption></figure>
+        <figure class="lt"><img src="photo/final/B5-polo.jpg?v=1" alt="01 small on the chest of a white polo" loading="lazy"><figcaption>Polo · small on the chest</figcaption></figure>
+        <div class="side">
+          <div class="cardbox"><div class="bcard"><div class="mk" data-mk="B5" data-c="#f3efe7"></div></div><p class="cap2">Membership or business card</p></div>
+          <div class="prof"><div class="av" data-sym="B5"></div><div><b>Second Wind Athletic Club</b><p class="cap2">Profile picture · the two strokes alone</p></div></div>
+        </div>
+      </div>
+    </div>
     <div class="notes">
       <div class="box yours"><h3>Your feedback</h3><p>You asked to go ahead with the two strokes logo we recommended, and told me bold, leaning is what you like.</p></div>
       <div class="box"><h3>What I did</h3><p>Nothing changed. This is 01 exactly as you first saw it, in bold leaning, so you have it to compare against.</p></div>
@@ -100,6 +132,18 @@ p { margin:0; max-width:62ch; }
     <div class="row2">
       <div class="light"><div class="mk" data-mk="R12"></div></div>
       <div class="small"><div class="mk" data-mk="R12" style="--h:40px"></div><div class="mk" data-mk="R12" style="--h:26px"></div><p class="cap">Small, as on a menu or a website header</p></div>
+    </div>
+    <div class="use">
+      <h3>In use</h3>
+      <figure class="shop"><img src="photo/final/R12-shop.jpg?v=1" alt="38 as the lit sign above the shopfront" loading="lazy"><figcaption>Shopfront sign, lit · mock-up on HUB Interiors' render</figcaption></figure>
+      <div class="use3">
+        <figure class="lt"><img src="photo/final/R12-tee.jpg?v=2" alt="38 printed across the chest of a white t-shirt" loading="lazy"><figcaption>T-shirt · printed across the chest</figcaption></figure>
+        <figure class="lt"><img src="photo/final/R12-polo.jpg?v=1" alt="38 small on the chest of a white polo" loading="lazy"><figcaption>Polo · small on the chest</figcaption></figure>
+        <div class="side">
+          <div class="cardbox"><div class="bcard"><div class="mk" data-mk="R12" data-c="#f3efe7"></div></div><p class="cap2">Membership or business card</p></div>
+          <div class="prof"><div class="av" data-sym="R12"></div><div><b>Second Wind Athletic Club</b><p class="cap2">Profile picture · the two strokes alone</p></div></div>
+        </div>
+      </div>
     </div>
     <div class="notes">
       <div class="box yours"><h3>Your feedback</h3><p><q>No cut. The original two strokes but slightly extended, but not with wider letter spacing. Bold, leaning is what I like.</q></p></div>
@@ -130,6 +174,7 @@ p { margin:0; max-width:62ch; }
 (function () {
   try { var st = document.createElement('style'); st.textContent = window.ALT.__fonts; document.head.appendChild(st); } catch (e) {}
   Array.prototype.forEach.call(document.querySelectorAll('[data-mk]'), function (el) { el.innerHTML = SWF.svg(el.getAttribute('data-mk'), 'lean', el.getAttribute('data-c') || '#1e1c1a'); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sym]'), function (el) { el.innerHTML = SWF.symbol(el.getAttribute('data-sym'), 'lean', '#f3efe7'); });
 
   // ---- log to Robbie's feedback sheet, as on the review page ----
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycby_2mo4zrEks9klkrUmIdsAJQeB5YXXImyUrqJuxVg_l5S8USTZI73hTF8MHczmJEO2Ig/exec';
